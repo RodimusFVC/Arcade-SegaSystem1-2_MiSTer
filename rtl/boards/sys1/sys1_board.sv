@@ -48,7 +48,8 @@ module sys1_board
     input  logic [15:0] sdr_word,
     input  logic        sdr_busy,
 
-    input  logic [11:0] hs_address,
+    input  logic        hs_act,
+    input  logic [15:0] hs_address,
     input  logic  [7:0] hs_data_in,
     output logic  [7:0] hs_data_out,
     input  logic        hs_write,
@@ -89,6 +90,11 @@ module sys1_board
     output ram_pool_pkg::pram_i_t [11:0] pr_i,
     input  ram_pool_pkg::pram_o_t [11:0] pr_o
 );
+
+    // the CPUs stay held 2 clocks after a pause, so their first read after a hiscore access is not stale
+    reg  [1:0] pause_q = 2'b00;
+    always @(posedge clk) pause_q <= {pause_q[0], pause};
+    wire pause_h = pause | (|pause_q);
 
     reg  run = 1'b0;
     wire frame_start;
@@ -183,7 +189,7 @@ module sys1_board
         mcs51_0_i        = '0;
         mcs51_0_i.rst    = mcu_rst;
         mcs51_0_i.por    = reset;
-        mcs51_0_i.osc_ce = ce_8m && !pause;
+        mcs51_0_i.osc_ce = ce_8m && !pause_h;
         mcs51_0_i.x_di   = x_di;
         mcs51_0_i.x_ack  = x_ack;
         mcs51_0_i.p0_in  = cfg_nob ? nob_p0_i : 8'hFF;
@@ -215,7 +221,7 @@ module sys1_board
 
     sys1_main main
     (
-        .clk(clk), .reset(cpu_reset), .pause(pause),
+        .clk(clk), .reset(cpu_reset), .pause(pause_h),
         .cfg_pio(cfg_board[0]), .cfg_sys2(cfg_board[1]), .cfg_d01swap(cfg_scramble[0]), .cfg_io_bg(cfg_io[1]), .cfg_io_mj(cfg_io[3]), .mj_rows(mj_rows),
         .cfg_gun(cfg_io[2]), .gun_gx((gun_x == 8'hFF) ? 8'hFE : gun_x), .gun_gy(gun_gy), .gun_trig(gun_trig),
         .cfg_nobo(cfg_io[6]), .cfg_nob(cfg_io[4]), .cfg_nobb(cfg_io[5]),
@@ -233,7 +239,7 @@ module sys1_board
         .spr_col_set(spr_col_set), .spr_col_idx(spr_col_idx), .mix_col_set(mix_col_set), .mix_col_idx(mix_col_idx),
         .irq_vbl(irq_vbl), .fixst(fixst), .video_mode(video_mode),
         .snd_latch(snd_latch), .snd_nmi(snd_nmi), .snd_mute(snd_mute), .snd_astb_n(snd_astb_n),
-        .hs_address(hs_address), .hs_data_in(hs_data_in), .hs_data_out(hs_data_out), .hs_write(hs_write)
+        .hs_act(hs_act), .hs_address(hs_address), .hs_data_in(hs_data_in), .hs_data_out(hs_data_out), .hs_write(hs_write)
     );
 
     sys1_video video
@@ -256,7 +262,7 @@ module sys1_board
 
     sys1_sound sound
     (
-        .clk(clk), .reset(cpu_reset), .pause(pause), .ce_cpu(ce_scpu), .ce_sn1(ce_sn1), .ce_sn2(ce_sn2),
+        .clk(clk), .reset(cpu_reset), .pause(pause_h), .ce_cpu(ce_scpu), .ce_sn1(ce_sn1), .ce_sn2(ce_sn2),
         .z80_1_i(s_z80_i), .z80_1_o(s_z80_o), .sn76489_i(sn76489_i), .sn76489_o(sn76489_o),
         .pr_i(pr_i[5]), .pr_o(pr_o[5]),
         .rom_a(rom2_a), .rom_d(rom2_d),

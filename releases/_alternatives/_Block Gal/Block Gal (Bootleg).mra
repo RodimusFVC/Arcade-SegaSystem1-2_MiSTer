@@ -1,15 +1,15 @@
 <misterromdescription>
     <name>Block Gal (Bootleg)</name>
-    <region>US</region>
+    <region>World</region>
     <homebrew>no</homebrew>
     <bootleg>yes</bootleg>
     <version></version>
     <alternative></alternative>
-    <platform>Sega System 2</platform>
-    <series></series>
+    <platform></platform>
+    <series>Block Gal</series>
     <year>1987</year>
     <manufacturer>bootleg</manufacturer>
-    <category>Action</category>
+    <category>Maze</category>
 
     <setname>blockgalb</setname>
     <parent>blockgal</parent>
@@ -25,23 +25,24 @@
     <joystick>8-way</joystick>
     <special_controls></special_controls>
     <num_buttons>1</num_buttons>
-    <buttons names="Button 1,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-" default="A,Select,Start,R,L"/>
+    <buttons names="Fire,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,Select,Start,R,L"/>
 
     <switches default="D6,FF">
         <dip name="Cabinet" bits="0" ids="Upright,Cocktail"/>
         <dip name="Demo Sounds" bits="1" ids="Off,On"/>
-        <dip name="Lives" bits="3" ids="3,2"/>
-        <dip name="Bonus Life" bits="4" ids="30k 50k 100k 200k 300k,10k 30k 60k 100k 150k"/>
-        <dip name="Allow Continue" bits="5" ids="Yes,No"/>
-        <dip name="Coin A" bits="8,11" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
-        <dip name="Coin B" bits="12,15" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
+        <dip name="Lives" bits="3" ids="2,3" values="1,0"/>
+        <dip name="Bonus Life" bits="4" ids="10k 30k 60k 100k 150k,30k 50k 100k 200k 300k" values="1,0"/>
+        <dip name="Allow Continue" bits="5" ids="No,Yes" values="1,0"/>
+        <dip name="Service Mode" bits="7" ids="Off,On" values="1,0"/>
+        <dip name="Coin A" bits="8,11" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
+        <dip name="Coin B" bits="12,15" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
     </switches>
 
     <!-- Index 0: ROM -->
     <rom index="0" md5="none" zip="blockgalb.zip|blockgal.zip">
         <part crc="65c47676" name="ic62" offset="0x8000" length="0x8000"/>
         <part repeat="0x18000">00</part>
-        <part crc="65c47676" name="ic62"/>
+        <part crc="65c47676" name="ic62" offset="0x0" length="0x8000"/>
         <part repeat="0x18000">00</part>
         <part crc="d848faff" name="bg.120"/>
         <part repeat="0x6000">00</part>
@@ -65,10 +66,10 @@
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
-            5A 90 00 00 00 00 FF D6 FF FF FF FF 80 80 80 00
+            01 90 00 00 00 00 FF D6 FF FF FF FF 80 80 80 00
             01 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 11 12 00 2F 13 14 05 0D 00 00 00 00
-            00 00 00 16 00 00 00 00 00 00 00 00 00 00 00 00
+            00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 01 02 03 04 05 06 07 00 01 02 03
             04 05 06 07 00 01 02 03 04 05 06 07 00 01 02 03
@@ -78,6 +79,17 @@
         </part>
     </rom>
 
-    <remark>Block Gal (Bootleg) (bootleg)</remark>
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 3C F0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C0 62 00 03 00 01
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="3"></nvram>
+
+    <remark>Block Gal (Bootleg)</remark>
     <mratimestamp>20261019000000</mratimestamp>
 </misterromdescription>

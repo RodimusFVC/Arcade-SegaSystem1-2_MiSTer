@@ -83,22 +83,23 @@ module sys1_main
     output            snd_mute,
     input             snd_astb_n,
 
-    input      [11:0] hs_address,
+    input             hs_act,         // hiscore.v owns the bus (CPUs paused): its address / data / write drive the decode
+    input      [15:0] hs_address,
     input       [7:0] hs_data_in,
     output      [7:0] hs_data_out,
     input             hs_write
 );
 
     wire  [1:0] x_mode = mcu_ctrl[4:3];
-    wire        mb     = cfg_mcu && mcu_bus;
-    wire [15:0] a      = mb ? x_addr : z80_0_o.a;
-    wire  [7:0] dout   = mb ? x_dout : z80_0_o.dout;
-    wire        mreq   = mb ? (x_acc && x_mode == 2'd0) : ~z80_0_o.mreq_n;
-    wire        iorq   = mb ? (x_acc && x_mode == 2'd2) : ~z80_0_o.iorq_n;
-    wire        rd     = mb ? (x_acc && !x_wr) : ~z80_0_o.rd_n;
-    wire        wr     = mb ? (x_acc && x_wr) : ~z80_0_o.wr_n;
-    wire        m1     = mb ? 1'b0 : ~z80_0_o.m1_n;
-    wire        rfsh   = mb ? 1'b0 : ~z80_0_o.rfsh_n;
+    wire        mb     = cfg_mcu && mcu_bus && !hs_act;
+    wire [15:0] a      = hs_act ? hs_address : mb ? x_addr : z80_0_o.a;
+    wire  [7:0] dout   = hs_act ? hs_data_in : mb ? x_dout : z80_0_o.dout;
+    wire        mreq   = hs_act ? 1'b1 : mb ? (x_acc && x_mode == 2'd0) : ~z80_0_o.mreq_n;
+    wire        iorq   = hs_act ? 1'b0 : mb ? (x_acc && x_mode == 2'd2) : ~z80_0_o.iorq_n;
+    wire        rd     = hs_act ? !hs_write : mb ? (x_acc && !x_wr) : ~z80_0_o.rd_n;
+    wire        wr     = hs_act ? hs_write : mb ? (x_acc && x_wr) : ~z80_0_o.wr_n;
+    wire        m1     = hs_act ? 1'b0 : mb ? 1'b0 : ~z80_0_o.m1_n;
+    wire        rfsh   = hs_act ? 1'b0 : mb ? 1'b0 : ~z80_0_o.rfsh_n;
     assign      intack = ~z80_0_o.iorq_n && ~z80_0_o.m1_n;
 
     // VRAM waits in whole CPU cycles on a FIXST grid: an exact halt-until-FIXST loses Pitfall II's title logo
@@ -177,8 +178,12 @@ module sys1_main
     wire [7:0] ram_q, spr_q, pal_q, vram_q, scol_q;
 
     assign pr_i[0].a_addr = {4'd0, a[11:0]};       assign pr_i[0].a_d = dout;  assign pr_i[0].a_we = mem_wr && s_ram;
-    assign pr_i[0].b_addr = {4'd0, hs_address};    assign pr_i[0].b_d = hs_data_in; assign pr_i[0].b_we = hs_write;
-    assign ram_q = pr_o[0].a_q;                    assign hs_data_out = pr_o[0].b_q;
+    assign pr_i[0].b_addr = 16'd0;                 assign pr_i[0].b_d = 8'h00; assign pr_i[0].b_we = 1'b0;
+    assign ram_q = pr_o[0].a_q;
+    // hiscore read data: the RAM q of the region its address selected one clock earlier (hiscore.v reads 1 clock late)
+    reg  [3:0] hs_sel = 4'd0;
+    always @(posedge clk) hs_sel <= {s_vram, s_pal, s_spr, s_ram};
+    assign hs_data_out = hs_sel[0] ? ram_q : hs_sel[1] ? spr_q : hs_sel[2] ? pal_q : hs_sel[3] ? vram_q : 8'hFF;
 
     assign pr_i[1].a_addr = {5'd0, a[10:0]};       assign pr_i[1].a_d = dout;  assign pr_i[1].a_we = mem_wr && s_spr;
     assign pr_i[1].b_addr = {7'd0, sram_va};       assign pr_i[1].b_d = 8'h00; assign pr_i[1].b_we = 1'b0;

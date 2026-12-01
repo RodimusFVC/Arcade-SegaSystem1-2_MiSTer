@@ -51,7 +51,8 @@ module segasys1_dispatcher
     input  logic [63:0] rom_q,
     input  logic        rom_rdy,
 
-    input      [11:0] hs_address,
+    input             hs_act,
+    input      [15:0] hs_address,
     input       [7:0] hs_data_in,
     output      [7:0] hs_data_out,
     input             hs_write
@@ -166,7 +167,7 @@ mcs51sv_fleet mcs51_0 (.clk(clk), .i(mcs51_0_i), .o(mcs51_0_o));
 
 /////////////////////////////  Shared ROM blocks  /////////////////////////////
 
-// ioctl index 0 (tools/make_mra.py, storage order): 00000 rom0 | 20000 rom1 | 40000 rom2 | 48000 rom3 |
+// ioctl index 0 (tools/gen_mra.py, storage order): 00000 rom0 | 20000 rom1 | 40000 rom2 | 48000 rom3 |
 // 4A000 mckey | 4C000 8751 | 50000 / 58000 / 60000 tile planes | 80000 sprites (DDR3, ddr_rom in the top level)
 //   rom0   64K  main CPU region 0x00000-0x07FFF (+ 0x20000-0x27FFF opcode half)
 //   rom1  128K  main CPU 0x08000-0x0FFFF / banks 0x10000-0x1FFFF (+ the 0x20000 half)
@@ -337,7 +338,7 @@ sys1_board sys1
     .video_hs(video_hs), .video_vs(video_vs), .video_hblank(video_hblank), .video_vblank(video_vblank),
     .audio(audio),
     .sdr_req(sdr_req), .sdr_waddr(sdr_waddr), .sdr_word(sdr_word), .sdr_busy(sdr_busy),
-    .hs_address(hs_address), .hs_data_in(hs_data_in), .hs_data_out(hs_data_out), .hs_write(hs_write),
+    .hs_act(hs_act), .hs_address(hs_address), .hs_data_in(hs_data_in), .hs_data_out(hs_data_out), .hs_write(hs_write),
     .z80_0_i(z80_0_i), .z80_0_o(z80_0_o), .z80_0_busrq_n(z80_0_busrq_n), .z80_0_busak_n(z80_0_busak_n),
     .z80_1_i(z80_1_i), .z80_1_o(z80_1_o), .sn76489_i(sn76489_i), .sn76489_o(sn76489_o),
     .mc8123_0_i(mc8123_0_ib), .mc8123_0_o(mc8123_0_o), .sega_decrypt_0_i(sega_decrypt_0_i), .sega_decrypt_0_o(sega_decrypt_0_o),

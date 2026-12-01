@@ -1,15 +1,15 @@
 <misterromdescription>
     <name>DakkoChan House</name>
-    <region>US</region>
+    <region>World</region>
     <homebrew>no</homebrew>
     <bootleg>no</bootleg>
-    <version>MC-8123B, 317-5014</version>
+    <version></version>
     <alternative></alternative>
-    <platform>Sega System 2</platform>
-    <series></series>
+    <platform></platform>
+    <series>DakkoChan House</series>
     <year>1987</year>
     <manufacturer>White Board</manufacturer>
-    <category>Action</category>
+    <category>Maze</category>
 
     <setname>dakkochn</setname>
     <parent>dakkochn</parent>
@@ -25,10 +25,10 @@
     <joystick>8-way</joystick>
     <special_controls></special_controls>
     <num_buttons>0</num_buttons>
-    <buttons names="-,-,-,-,Coin,-,-,Pause,-,-" default="Select,L"/>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
 
-    <switches default="FF,FF">
-        <dip name="Coinage" bits="0,1" ids="1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
+    <switches default="FF">
+        <dip name="Coinage" bits="0,1" ids="1C/1C,1C/2C,1C/3C,1C/4C" values="3,2,1,0"/>
     </switches>
 
     <!-- Index 0: ROM -->
@@ -59,8 +59,8 @@
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
-            59 00 00 00 00 FF FF FF FF FF FF FF 80 80 80 00
-            01 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
+            01 00 00 00 00 FF FF FF FF FF FF FF 80 80 80 00
+            80 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 11 12 16 2F 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -72,6 +72,6 @@
         </part>
     </rom>
 
-    <remark>DakkoChan House (White Board)</remark>
+    <remark>DakkoChan House (MC-8123B, 317-5014) (White Board)</remark>
     <mratimestamp>20261019000000</mratimestamp>
 </misterromdescription>

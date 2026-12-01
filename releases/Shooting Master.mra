@@ -1,15 +1,15 @@
 <misterromdescription>
     <name>Shooting Master</name>
-    <region>US</region>
+    <region>World</region>
     <homebrew>no</homebrew>
     <bootleg>no</bootleg>
-    <version>8751 315-5159a</version>
+    <version></version>
     <alternative></alternative>
-    <platform>Sega System 2</platform>
-    <series></series>
+    <platform></platform>
+    <series>Shooting Master</series>
     <year>1985</year>
     <manufacturer>Sega</manufacturer>
-    <category>Action</category>
+    <category>Maze</category>
 
     <setname>shtngmst</setname>
     <parent>shtngmst</parent>
@@ -25,16 +25,16 @@
     <joystick>8-way</joystick>
     <special_controls></special_controls>
     <num_buttons>0</num_buttons>
-    <buttons names="-,-,-,-,Coin,Start 1P,-,Pause,-,-" default="Select,Start,L"/>
+    <buttons names="-,-,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="Select,Start,R,L"/>
 
     <switches default="FD,FF">
         <dip name="Shots Per Second" bits="0" ids="3,5"/>
-        <dip name="Demo Sounds" bits="1" ids="On,Off"/>
-        <dip name="Lives" bits="2,3" ids="Infinite,5,4,3"/>
-        <dip name="Bonus Life" bits="4,5" ids="300k+ 800k,200k+ 700k,150k+ 600k,100k+ 500k"/>
-        <dip name="Difficulty" bits="6,7" ids="Hardest,Hard,Medium,Easy"/>
-        <dip name="Coin A" bits="8,11" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
-        <dip name="Coin B" bits="12,15" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
+        <dip name="Demo Sounds" bits="1" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="2,3" ids="3,4,5,Infinite" values="3,2,1,0"/>
+        <dip name="Bonus Life" bits="4,5" ids="100k; 500k,150k; 600k,200k; 700k,300k; 800k" values="3,2,1,0"/>
+        <dip name="Difficulty" bits="6,7" ids="Easy,Medium,Hard,Hardest" values="3,2,1,0"/>
+        <dip name="Coin A" bits="8,11" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
+        <dip name="Coin B" bits="12,15" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
     </switches>
 
     <!-- Index 0: ROM -->
@@ -70,7 +70,7 @@
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
-            46 00 00 00 FF FF FF FD FF FF FF FF 80 80 80 00
+            01 00 00 00 FF FF FF FD FF FF FF FF 80 80 80 00
             01 80 80 80 00 00 00 00 00 00 00 00 00 00 00 00
             00 00 00 00 11 12 16 2F 13 00 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -83,6 +83,6 @@
         </part>
     </rom>
 
-    <remark>Shooting Master (Sega)</remark>
+    <remark>Shooting Master (8751 315-5159a) (Sega)</remark>
     <mratimestamp>20261019000000</mratimestamp>
 </misterromdescription>

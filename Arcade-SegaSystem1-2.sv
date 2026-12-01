@@ -145,7 +145,7 @@ localparam CONF_STR = {
 wire [63:0] reconfig_to_pll;
 wire [63:0] reconfig_from_pll;
 wire [24:0] ps2_mouse;
-wire [15:0] joy_a0, joy_a1;
+wire [15:0] joy_a0, joy_a1, joy_r0, joy_r1;
 wire        rom_req, rom_rdy, ddr_wait;
 wire [24:0] rom_addr;
 wire [63:0] rom_q;
@@ -154,6 +154,8 @@ wire  [7:0] hs_data_in;
 wire  [7:0] hs_data_out;
 wire        hs_write_enable;
 wire        hs_pause;
+wire        hs_access_read;
+wire        hs_access_write;
 
 hps_io #(.CONF_STR(CONF_STR)) hps_io
 (
@@ -184,6 +186,8 @@ hps_io #(.CONF_STR(CONF_STR)) hps_io
 	.joystick_1(joystick_1),
 	.joystick_l_analog_0(joy_a0),
 	.joystick_l_analog_1(joy_a1),
+	.joystick_r_analog_0(joy_r0),
+	.joystick_r_analog_1(joy_r1),
 	.ps2_key(ps2_key),
 	.ps2_mouse(ps2_mouse)
 );
@@ -262,11 +266,24 @@ ctl_ids u_ids
 	.joy0(joystick_0), .joy1(joystick_1), .kb({kb[12:11], kbx[0], kb[9:0]}), .dir1(dir1), .dir2(dir2),
 	.coin1(joystick_0[8] | kb[8]), .coin2(joystick_1[8] | kb[9]), .coin3(1'b0), .ctl(ids)
 );
+// twin-stick games (wmatch): right stick ids 38-45 (R, L, D, U per player) = buttons 3 / 4 / 5 / 6 or the right analog stick
+wire [3:0] rstick0, rstick1;
+ctl_stick_dirs #(.MODE(0), .THRESH(7'd48)) rstick_0(.stick(joy_r0), .dir(rstick0));
+ctl_stick_dirs #(.MODE(0), .THRESH(7'd48)) rstick_1(.stick(joy_r1), .dir(rstick1));
 wire [63:0] ctl =
 {
 	16'd0,
 	kb_service1,
-	11'd0,
+	1'b0,
+	joystick_1[13] | rstick1[3],
+	joystick_1[12] | rstick1[2],
+	joystick_1[7]  | rstick1[1],
+	joystick_1[6]  | rstick1[0],
+	joystick_0[13] | rstick0[3],
+	joystick_0[12] | rstick0[2],
+	joystick_0[7]  | rstick0[1],
+	joystick_0[6]  | rstick0[0],
+	2'd0,
 	ids
 };
 
@@ -434,7 +451,8 @@ segasys1_dispatcher board
 	.rom_q(rom_q),
 	.rom_rdy(rom_rdy),
 
-	.hs_address(hs_address[11:0]),
+	.hs_act(hs_access_read | hs_access_write),
+	.hs_address(hs_address),
 	.hs_data_in(hs_data_in),
 	.hs_data_out(hs_data_out),
 	.hs_write(hs_write_enable)
@@ -455,12 +473,11 @@ ddr_rom #(.ROW_INFL(1)) ddr_rom
 	.DDRAM_BE(DDRAM_BE), .DDRAM_WE(DDRAM_WE)
 );
 
-wire        hs_access_read;
-wire        hs_access_write;
 wire        hs_configured;
 
 hiscore #(
 	.HS_ADDRESSWIDTH(16),
+	.HS_SCOREWIDTH(10),
 	.CFG_ADDRESSWIDTH(4),
 	.CFG_LENGTHWIDTH(2)
 ) hi (

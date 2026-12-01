@@ -1,15 +1,15 @@
 <misterromdescription>
     <name>Ninja (315-5102)</name>
-    <region>US</region>
+    <region>World</region>
     <homebrew>no</homebrew>
     <bootleg>no</bootleg>
     <version></version>
     <alternative></alternative>
-    <platform>Sega System 1</platform>
-    <series></series>
+    <platform></platform>
+    <series>Sega Ninja</series>
     <year>1985</year>
     <manufacturer>Sega</manufacturer>
-    <category>Action</category>
+    <category>Maze</category>
 
     <setname>ninja</setname>
     <parent>seganinj</parent>
@@ -25,18 +25,18 @@
     <joystick>8-way</joystick>
     <special_controls></special_controls>
     <num_buttons>3</num_buttons>
-    <buttons names="Button 1,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-" default="A,B,X,Select,Start,R,L"/>
+    <buttons names="Fire,Button 2,Button 3,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,X,Select,Start,R,L"/>
 
     <switches default="FF,DC">
-        <dip name="Coin A" bits="0,3" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
-        <dip name="Coin B" bits="4,7" ids="Unused,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2 Coins/1 Credit 4/3,2 Coins/1 Credit 5/3 6/4,2 Coins/3 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/6 Credits,1 Coin/5 Credits,1 Coin/4 Credits,1 Coin/3 Credits,1 Coin/2 Credits,1 Coin/1 Credit"/>
+        <dip name="Coin A" bits="0,3" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
+        <dip name="Coin B" bits="4,7" ids="4C/1C,3C/1C,2C/1C,2 Coins/1 Credit 5/3 6/4,2 Coins/1 Credit 4/3,1C/1C,1 Coin/1 Credit 2/3,1 Coin/1 Credit 4/5,1 Coin/1 Credit 5/6,2C/3C,1C/2C,1C/3C,1C/4C,1C/5C,1C/6C" values="7,8,9,5,4,15,1,2,3,6,14,13,12,11,10"/>
         <dip name="Cabinet" bits="8" ids="Upright,Cocktail"/>
-        <dip name="Demo Sounds" bits="9" ids="On,Off"/>
-        <dip name="Lives" bits="10,11" ids="240,4,2,3"/>
-        <dip name="Bonus Life" bits="12" ids="50k 100k 150k 200k,20k 70k 120k 170k"/>
-        <dip name="Allow Continue" bits="13" ids="Yes,No"/>
-        <dip name="Difficulty" bits="14" ids="Hard,Easy"/>
-        <dip name="SW 0 Read From" bits="15" ids="Port $10,Port $0D"/>
+        <dip name="SW 0 Read From" bits="15" ids="Port $0D,Port $10" values="1,0"/>
+        <dip name="Demo Sounds" bits="9" ids="Off,On" values="1,0"/>
+        <dip name="Lives" bits="10,11" ids="2,3,4,240" values="2,3,1,0"/>
+        <dip name="Bonus Life" bits="12" ids="20k 70k 120k 170k,50k 100k 150k 200k" values="1,0"/>
+        <dip name="Allow Continue" bits="13" ids="No,Yes" values="1,0"/>
+        <dip name="Difficulty" bits="14" ids="Easy,Hard" values="1,0"/>
     </switches>
 
     <!-- Index 0: ROM -->
@@ -68,7 +68,7 @@
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
-            28 00 00 00 FF FF FF FF DC FF FF FF 80 80 80 00
+            01 00 00 00 FF FF FF FF DC FF FF FF 80 80 80 00
             01 80 80 80 07 06 05 00 02 01 04 03 0F 0E 0D 00
             0A 09 0C 0B 11 12 16 2F 13 14 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -80,6 +80,17 @@
             04 05 06 07 01 0B 00 00 00 02 00 00 00 00
         </part>
     </rom>
+
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            00 8E 30 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 EF 00 00 31 00 43
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="49"></nvram>
 
     <remark>Ninja (315-5102) (Sega)</remark>
     <mratimestamp>20261019000000</mratimestamp>

@@ -1,15 +1,15 @@
 <misterromdescription>
     <name>Wonder Boy (Prototype?)</name>
-    <region>US</region>
+    <region>World</region>
     <homebrew>no</homebrew>
     <bootleg>no</bootleg>
     <version></version>
     <alternative></alternative>
-    <platform>Sega System 1</platform>
-    <series></series>
+    <platform></platform>
+    <series>Wonder Boy</series>
     <year>1986</year>
     <manufacturer>Escape (Sega license)</manufacturer>
-    <category>Action</category>
+    <category>Maze</category>
 
     <setname>wboyu</setname>
     <parent>wboy</parent>
@@ -22,18 +22,18 @@
     <flip>yes</flip>
 
     <players>2 (alternating)</players>
-    <joystick>8-way</joystick>
+    <joystick>2-way</joystick>
     <special_controls></special_controls>
     <num_buttons>2</num_buttons>
-    <buttons names="Button 1,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-" default="A,B,Select,Start,R,L"/>
+    <buttons names="Fire,Button 2,-,-,Coin,Start 1P,Start 2P,Pause,-,-,-" default="A,B,Select,Start,R,L"/>
 
     <switches default="BE,FF">
         <dip name="Cabinet" bits="0" ids="Upright,Cocktail"/>
-        <dip name="Lives" bits="1,2" ids="2,5,4,3"/>
-        <dip name="Demo Sounds" bits="6" ids="On,Off"/>
-        <dip name="Coinage" bits="8,10" ids="4C 2C,3C 2C,2 Coins/2 Credits,1 Coin/2 Credits,4 Coins/1 Credit,3 Coins/1 Credit,2 Coins/1 Credit,1 Coin/1 Credit"/>
+        <dip name="Lives" bits="1,2" ids="2,3,4,5" values="0,3,2,1"/>
+        <dip name="Demo Sounds" bits="6" ids="Off,On" values="1,0"/>
+        <dip name="Coinage" bits="8,10" ids="4C/1C,3C/1C,4C/2C,2C/1C,3C/2C,2C/2C,1C/1C,1C/2C" values="4,5,0,6,1,2,7,3"/>
         <dip name="Allow Continue" bits="12" ids="No,Yes"/>
-        <dip name="Mode" bits="14,15" ids="Endless Game,Test Mode,Free Play,Normal Game"/>
+        <dip name="Mode" bits="14,15" ids="Normal Game,Free Play,Test Mode,Endless Game" values="3,2,1,0"/>
     </switches>
 
     <!-- Index 0: ROM -->
@@ -65,7 +65,7 @@
     <!-- Index 1: Config -->
     <rom index="1">
         <part>
-            3B 00 00 00 FF FF FF BE FF FF FF FF 80 80 80 00
+            01 00 00 00 FF FF FF BE FF FF FF FF 80 80 80 00
             01 80 80 80 00 05 06 00 00 00 04 03 00 0D 0E 00
             00 00 0C 0B 11 12 16 2F 13 14 00 00 00 00 00 00
             00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
@@ -78,6 +78,18 @@
         </part>
     </rom>
 
-    <remark>Wonder Boy (Prototype?) (Escape)</remark>
+    <!-- Index 3: Hiscore -->
+    <rom index="3" md5="none">
+        <part>
+            02 38 C0 00 00 FF 00 02 00 02 00 01 11 11 00 00
+            00 00 C1 00 01 40 20 20
+            00 00 E8 56 00 0F 01 10
+        </part>
+    </rom>
+    <!-- Index 4: NVRAM -->
+    <rom index="4"></rom>
+    <nvram index="4" size="335"></nvram>
+
+    <remark>Wonder Boy (Prototype?) (Escape (Sega License))</remark>
     <mratimestamp>20261019000000</mratimestamp>
 </misterromdescription>
